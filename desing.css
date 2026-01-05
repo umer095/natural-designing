@@ -1,0 +1,317 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(149, 182, 255);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ☀️ Sun */
+.sun {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: orange;
+  margin: 50px auto;
+}
+
+/* 🌱 Grass */
+.grass {
+  background-color: rgb(16, 231, 159);
+  width: 100%;
+  height: 240px;
+  position: absolute;
+  bottom: 0;
+}
+
+/* ☁️ Clouds */
+.cloud,
+.cloud1,
+.cloud2 {
+  position: absolute;
+  width: 300px;
+  height: 90px;
+  background: #fff;
+  border-radius: 50px;
+}
+
+.cloud { top: 15%; left: 8%; }
+.cloud1 { top: 28%; left: 35%; }
+.cloud2 { top: 22%; left: 60%; }
+
+.cloud::before,
+.cloud::after,
+.cloud1::before,
+.cloud1::after,
+.cloud2::before,
+.cloud2::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud::before,
+.cloud1::before,
+.cloud2::before {
+  width: 120px;
+  height: 120px;
+  top: -60px;
+  left: 30px;
+}
+
+.cloud::after,
+.cloud1::after,
+.cloud2::after {
+  width: 160px;
+  height: 160px;
+  top: -80px;
+  right: 40px;
+}
+
+
+.road {
+  background-color: rgb(54, 54, 54);
+  width: 100%;
+  height: 150px;
+  position: absolute;
+  bottom: 60px;
+}
+
+/* Road Lines */
+.line {
+  width: 100%;
+  height: 20px;
+  background-color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.line1 {
+  background-color: #fff;
+  width: 100%;
+  height: 3px;
+}
+
+.line2 {
+  background-color: #fff;
+  width: 100%;
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+}
+
+
+.trunk,.trunk1,.trunk2 {
+  width: 40px;
+  height: 90px;
+  background: brown;
+  position: absolute;
+  top: 375px;
+  box-shadow: 0 -20px 20px rgba(0,0,0,0.3);
+}
+
+.leaves,.leaves1,.leaves2 {
+  width: 140px;
+  height: 140px;
+  background: green;
+  border-radius: 50%;
+  position: absolute;
+  top: 248px;
+}
+
+/* Desktop positions */
+.trunk  { left: 120px; }
+.leaves { left: 69px; }
+
+.trunk1 { left: 720px; }
+.leaves1 { left: 669px; }
+
+.trunk2 { left: 1350px; }
+.leaves2 { left: 1300px; }
+
+
+.car {
+  width: 60px;
+  height: 30px;
+  background: red;
+}
+
+/* Wheels */
+.car::before,
+.car::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  background: black;
+  border-radius: 50%;
+}
+
+.car::before {
+  left: 8px;
+}
+.car::after {
+  right: 8px;
+}
+
+.car1 {
+  left: -70px;
+  animation: moveRight 6s linear infinite;
+  background: red;
+  position: absolute;
+  top: 20px;
+  border-radius: 5px;
+}
+
+.car2 {
+  right: -70px;
+  animation: moveLeft 8s linear infinite;
+  background: yellow;
+  position: absolute;
+  bottom: 40px;
+  border-radius: 5px;
+}
+
+
+@keyframes moveRight {
+  from {
+    left: -70px;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes moveLeft {
+  from {
+    right: -70px;
+  }
+  to {
+    right: 100%;
+  }
+}
+
+
+@media screen and (max-width: 848px) {
+  .trunk  { left: 15%; top: 490px; }
+  .leaves { left: calc(15% - 50px); top: 370px; }
+
+  .trunk1 { left: 65%; top: 490px;}
+  .leaves1 { left: calc(65% - 50px); top: 370px;}
+
+  .trunk2,
+  .leaves2 {
+    display: none;
+  }
+}
+
+@media (max-width: 1424px) {
+  .trunk  { left: 15%;  }
+  .leaves { left: calc(15% - 50px); }
+
+  .trunk1 { left: 65%; }
+  .leaves1 { left: calc(65% - 50px); }
+
+  .trunk2,
+  .leaves2 {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .trunk {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 490px;
+  }
+
+  .leaves {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 370px;
+  }
+
+  .trunk1,
+  .leaves1,
+  .trunk2,
+  .leaves2 {
+    display: none;
+    
+  }
+}
+
+@media screen and (max-width: 849px) {
+
+  .sun {
+    width: 70px;
+    height: 70px;
+    margin: 40px auto;
+  }
+
+  .grass {
+    height: 130px;
+  }
+
+  .cloud,
+  .cloud1,
+  .cloud2 {
+    width: 180px;
+    height: 55px;
+  }
+
+  .cloud { top: 18%; left: 5%; }
+  .cloud1 { top: 28%; left: 25%; }
+  .cloud2 { top: 22%; left: 45%; }
+
+  .cloud::before,
+  .cloud1::before,
+  .cloud2::before {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    left: 20px;
+  }
+
+  .cloud::after,
+  .cloud1::after,
+  .cloud2::after {
+    width: 90px;
+    height: 90px;
+    top: -45px;
+    right: 20px;
+  }
+
+  .road {
+    height: 100px;
+    bottom: 20px;
+  }
+
+  .line {
+    height: 9px;
+  }
+}
+
+/* 🖥️ Large Screen */
+@media screen and (min-width: 1200px) {
+  .sun {
+    width: 180px;
+    height: 180px;
+  }
+
+  .cloud,
+  .cloud1,
+  .cloud2 {
+    width: 350px;
+    height: 100px;
+  }
+}
+
